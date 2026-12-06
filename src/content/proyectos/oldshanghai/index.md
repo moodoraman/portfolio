@@ -10,6 +10,5 @@ servicios:
 resumen: "Web de restaurante con una dirección visual inmersiva que traslada la atmósfera del local a la pantalla. Carta y reservas accesibles desde el primer scroll en móvil."
 imagen: ./captura.jpg
 orden: 50
-destacado: false
 publicado: true
 ---

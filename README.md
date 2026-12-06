@@ -12,15 +12,15 @@ Hecho con [Astro](https://astro.build) y [Sveltia CMS](https://sveltiacms.app). 
 3. El token se guarda en ese navegador; no tendrás que volver a ponerlo.
 
 En el panel tienes:
-- **Proyectos**: añadir, editar, ordenar (campo *Orden*, menor sale antes), destacar u ocultar. La captura se optimiza sola a WebP.
-- **Textos de la web**: titular, presentación, perfil, servicios, trayectoria, contacto y CV.
+- **Proyectos**: añadir, editar, ordenar (campo *Orden*, menor sale antes) u ocultar. La captura se optimiza sola a WebP.
+- **Textos de la web**: titular, presentación, sobre mí, stack, trayectoria, formación, contacto, LinkedIn y CV.
 
 ## Dónde está cada cosa
 
 - `src/content/proyectos/<proyecto>/index.md` + `captura.jpg`: cada proyecto.
 - `src/data/site.json`: todos los textos generales.
 - `src/assets/`: fotos del hero y del perfil.
-- `src/styles/global.css`: diseño (colores y tipografía en las variables del principio).
+- `src/styles/global.css`: diseño (colores y tipografía en las variables del principio: tonos oscuros, dorado, Playfair Display y Lato).
 - `public/files/`: CV en PDF y otros archivos descargables.
 
 ## Trabajar en local (opcional)

@@ -11,6 +11,5 @@ servicios:
 resumen: "Proyecto de principio a fin: arquitectura de la información, diseño de interfaz, desarrollo y redacción de contenidos para una red que conecta empresas y profesionales de Bizkaia."
 imagen: ./captura.jpg
 orden: 10
-destacado: true
 publicado: true
 ---

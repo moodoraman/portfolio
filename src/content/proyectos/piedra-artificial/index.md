@@ -10,6 +10,5 @@ servicios:
 resumen: "Web corporativa con catálogo de materiales en alta resolución y un recorrido orientado a la solicitud de presupuesto."
 imagen: ./captura.jpg
 orden: 110
-destacado: false
 publicado: true
 ---
