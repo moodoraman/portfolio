@@ -1,4 +1,10 @@
-# Panel de edición (Sveltia CMS). Entra en /portfolio/admin/ con "Sign In with Token".
+# Panel de edición del portfolio (Sveltia CMS).
+# Entra en https://moodoraman.github.io/portfolio/admin/ con tu token de GitHub.
+app_title: J.Miguel · Panel
+logo:
+  src: logo.svg
+  show_in_header: true
+
 backend:
   name: github
   repo: moodoraman/portfolio
@@ -8,11 +14,12 @@ backend:
     create: 'Nuevo {{collection}}: {{slug}}'
     update: 'Editar {{collection}}: {{slug}}'
     delete: 'Borrar {{collection}}: {{slug}}'
-    uploadMedia: 'Subir imagen {{path}}'
-    deleteMedia: 'Borrar imagen {{path}}'
+    uploadMedia: 'Subir archivo {{path}}'
+    deleteMedia: 'Borrar archivo {{path}}'
 
 site_url: https://moodoraman.github.io/portfolio/
 display_url: https://moodoraman.github.io/portfolio/
+show_preview_links: true
 
 media_folder: public/files
 public_folder: files
@@ -21,10 +28,12 @@ output:
   omit_empty_optional_fields: true
 
 collections:
+  # ---------- PROYECTOS ----------
   - name: proyectos
     label: Proyectos
     label_singular: Proyecto
-    description: Cada proyecto aparece como tarjeta en "Proyectos Destacados", ordenados por el campo Orden.
+    icon: work
+    description: Las tarjetas de "Proyectos Destacados". Se ordenan por el campo Orden (menor sale antes).
     folder: src/content/proyectos
     path: '{{slug}}/index'
     media_folder: ''
@@ -32,77 +41,130 @@ collections:
     create: true
     slug: '{{titulo}}'
     identifier_field: titulo
-    summary: '{{orden}} · {{titulo}} ({{categoria}})'
-    sortable_fields: [orden, titulo, categoria]
+    thumbnail: imagen
+    summary: '{{titulo}} — {{sector}}'
+    sortable_fields:
+      default: { field: orden, direction: ascending }
+      fields: [orden, titulo, categoria]
     view_groups:
       - { label: Tipo, field: categoria }
+    view_filters:
+      - { label: Publicados, field: publicado, pattern: true }
+      - { label: Ocultos, field: publicado, pattern: false }
     fields:
       - { name: titulo, label: Nombre del proyecto, widget: string }
+      - { name: imagen, label: Captura, widget: image, hint: 'Captura horizontal de la portada (ideal 2200 px de ancho). En la tarjeta se ve la parte superior.' }
       - { name: url, label: Dirección web, widget: string, required: false, hint: 'Con https://' }
+      - { name: sector, label: Sector del cliente, widget: string, required: false, hint: 'Sale en dorado bajo el nombre. Ej.: Bodega, Restaurante' }
+      - { name: resumen, label: Descripción, widget: text, hint: 'Dos o tres frases: qué es el cliente y qué hiciste.' }
+      - { name: servicios, label: Etiquetas, widget: list, hint: 'Ej.: UI/UX, E-commerce, WordPress' }
       - name: categoria
         label: Tipo de proyecto
         widget: select
         options: [Web corporativa, Tienda online, Reservas, Hostelería]
-        hint: Para organizarte en el panel (no se muestra en la web).
-      - { name: sector, label: Sector del cliente, widget: string, required: false, hint: 'Ej.: Bodega, Restaurante, Inmobiliaria' }
-      - name: servicios
-        label: Qué hice
-        widget: list
-        hint: 'Ej.: UI/UX, E-commerce, WordPress'
-      - { name: resumen, label: Resumen, widget: text, hint: 'Dos o tres frases: qué es el cliente y qué resolviste.' }
-      - { name: imagen, label: Captura, widget: image, hint: 'Captura de la portada, horizontal (ideal 2200 px de ancho). Se muestra la parte superior.' }
+        hint: Solo para organizarte en el panel.
       - { name: orden, label: Orden, widget: number, value_type: int, default: 500, hint: 'Menor número = sale antes.' }
       - { name: publicado, label: Publicado, widget: boolean, default: true, hint: 'Desmárcalo para ocultarlo sin borrarlo.' }
 
-  - name: ajustes
-    label: Textos de la web
+  # ---------- PÁGINA ----------
+  - name: pagina
+    label: Página
+    icon: web
+    description: Textos e imágenes de cada sección de la web.
     files:
-      - name: site
-        label: Textos generales
-        file: src/data/site.json
+      - name: portada
+        label: Portada
+        icon: home
+        file: src/data/portada.json
         fields:
-          - { name: nombre, label: Nombre, widget: string }
-          - { name: logo, label: Logo (texto), widget: string, hint: 'El primer punto sale en dorado. Ej.: J.Miguel' }
-          - { name: seo_titulo, label: Título para Google y la pestaña, widget: string }
-          - { name: seo_descripcion, label: Descripción para Google, widget: text }
-          - { name: hero_titulo, label: Titular principal, widget: string, hint: 'El signo & sale en dorado y en una segunda línea.' }
+          - { name: hero_titulo, label: Titular, widget: string, hint: 'El signo & sale en dorado y en una segunda línea.' }
           - { name: hero_texto, label: Texto de presentación, widget: text }
-          - { name: sobre_texto, label: Texto "Sobre mí", widget: text, hint: 'Deja una línea en blanco para separar párrafos.' }
+          - { name: hero_imagen, label: Foto de fondo, widget: image, media_folder: /src/assets, public_folder: '', hint: 'Se muestra muy tenue detrás del titular.' }
+
+      - name: perfil
+        label: Sobre mí
+        icon: person
+        file: src/data/perfil.json
+        fields:
+          - { name: retrato, label: Foto de perfil, widget: image, media_folder: /src/assets, public_folder: '' }
+          - { name: sobre_texto, label: Texto, widget: text, hint: 'Deja una línea en blanco para separar párrafos.' }
           - { name: stack, label: Stack principal, widget: list }
           - name: datos
-            label: Datos de la ficha (Email, Ubicación...)
+            label: Datos de la ficha
+            label_singular: Dato
             widget: list
+            summary: '{{etiqueta}}: {{valor}}'
             fields:
               - { name: etiqueta, label: Etiqueta, widget: string }
               - { name: valor, label: Valor, widget: string }
-          - { name: trabajos_titulo, label: Título de proyectos, widget: string }
-          - { name: trabajos_texto, label: Texto de proyectos, widget: text }
-          - { name: trayectoria_titulo, label: Título de trayectoria, widget: string }
+
+      - name: proyectos_intro
+        label: Cabecera de proyectos
+        icon: grid_view
+        file: src/data/proyectos.json
+        fields:
+          - { name: trabajos_titulo, label: Título, widget: string }
+          - { name: trabajos_texto, label: Texto, widget: text }
+
+      - name: trayectoria
+        label: Trayectoria
+        icon: timeline
+        file: src/data/trayectoria.json
+        fields:
+          - { name: trayectoria_titulo, label: Título, widget: string }
           - name: experiencia
             label: Experiencia profesional
+            label_singular: Puesto
             widget: list
+            summary: '{{periodo}} · {{puesto}} — {{empresa}}'
             fields:
-              - { name: periodo, label: Periodo, widget: string }
+              - { name: periodo, label: Periodo, widget: string, hint: 'Ej.: 2008 — Actualidad' }
               - { name: puesto, label: Puesto, widget: string }
               - { name: empresa, label: Empresa, widget: string }
               - { name: texto, label: Descripción, widget: text, required: false }
           - name: formacion
             label: Formación
+            label_singular: Titulación
             widget: list
+            summary: '{{periodo}} · {{titulo}}'
             fields:
               - { name: periodo, label: Año, widget: string }
               - { name: titulo, label: Titulación, widget: string }
               - { name: centro, label: Centro, widget: string }
-          - { name: contacto_titulo, label: Título de contacto, widget: string }
-          - { name: contacto_texto, label: Texto de contacto, widget: text }
+
+      - name: contacto
+        label: Contacto
+        icon: mail
+        file: src/data/contacto.json
+        fields:
+          - { name: contacto_titulo, label: Título, widget: string }
+          - { name: contacto_texto, label: Texto, widget: text }
           - { name: email, label: Email, widget: string }
           - { name: telefono, label: Teléfono, widget: string }
           - { name: linkedin, label: URL de LinkedIn, widget: string }
-          - { name: cv, label: Currículum (PDF), widget: file, required: false }
+          - { name: cv, label: Currículum (PDF), widget: file, required: false, hint: 'Sube aquí la versión nueva del CV.' }
           - name: redes
-            label: Otros enlaces (Behance, Domestika...)
+            label: Otros enlaces
+            label_singular: Enlace
             widget: list
             required: false
+            hint: 'Behance, Domestika, Instagram...'
+            summary: '{{nombre}}'
             fields:
               - { name: nombre, label: Nombre, widget: string }
               - { name: url, label: Dirección, widget: string }
+
+  # ---------- AJUSTES ----------
+  - name: ajustes
+    label: Ajustes
+    icon: settings
+    files:
+      - name: general
+        label: General y SEO
+        icon: tune
+        file: src/data/general.json
+        fields:
+          - { name: nombre, label: Nombre, widget: string }
+          - { name: logo, label: Logo (texto), widget: string, hint: 'El primer punto sale en dorado. Ej.: J.Miguel' }
+          - { name: seo_titulo, label: Título en Google y en la pestaña, widget: string }
+          - { name: seo_descripcion, label: Descripción en Google, widget: text, hint: 'Unos 150 caracteres.' }

@@ -1,0 +1,31 @@
+{
+  "sobre_texto": "Diseñador gráfico y UI especializado en crear interfaces usables, atractivas y funcionales. Desde 2008 llevo proyectos web completos en Denocheydia, de la arquitectura de la información y la identidad visual al desarrollo y la publicación. Antes dirigí el departamento de diseño de K2 Software.\n\nMi formación en artes gráficas y medios audiovisuales marca mi forma de trabajar: cuido la composición, la tipografía y la imagen con el mismo rigor que la usabilidad y el código.",
+  "retrato": "retrato.jpg",
+  "stack": [
+    "Adobe CC",
+    "WordPress",
+    "WooCommerce",
+    "Elementor Pro",
+    "HTML5 / CSS3",
+    "Responsive",
+    "SEO"
+  ],
+  "datos": [
+    {
+      "etiqueta": "Email",
+      "valor": "josemm.cv@gmail.com"
+    },
+    {
+      "etiqueta": "Ubicación",
+      "valor": "Bilbao"
+    },
+    {
+      "etiqueta": "Experiencia",
+      "valor": "+15 años"
+    },
+    {
+      "etiqueta": "Especialidad",
+      "valor": "UI/UX & Web Design"
+    }
+  ]
+}
