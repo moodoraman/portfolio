@@ -1,0 +1,211 @@
+/*
+  Dirección visual: "hormigón y tinta".
+  Gris hormigón de Bilbao como soporte, negro puro de los retratos,
+  un azul tinta como único color de interacción.
+  La personalidad la lleva Archivo en su anchura expandida (font-stretch).
+*/
+:root {
+  --hormigon: #d9d9d4;
+  --papel: #ecece8;
+  --tinta: #000;
+  --grafito: #4a4b4d;
+  --linea: #b4b4ae;
+  --azul: #1f2bd1;
+
+  --f: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --margen: clamp(1.25rem, 4vw, 3.5rem);
+  --max: 1440px;
+
+  /* escala tipográfica (razón ~1.25, display aparte) */
+  --t-0: 0.8125rem;
+  --t-1: 1rem;
+  --t-2: 1.25rem;
+  --t-3: 1.5625rem;
+  --t-4: clamp(1.9rem, 3.2vw, 2.6rem);
+  --t-display: clamp(2.6rem, 6.4vw, 6.25rem);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--hormigon);
+  color: var(--tinta);
+  font-family: var(--f);
+  font-size: var(--t-1);
+  line-height: 1.55;
+  font-stretch: 100%;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+figure { margin: 0; }
+h1, h2, h3 { margin: 0; font-weight: 800; font-stretch: 125%; line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+
+.skip {
+  position: absolute; left: 1rem; top: -4rem; z-index: 10;
+  background: var(--tinta); color: var(--papel); padding: .6rem 1rem;
+}
+.skip:focus { top: 1rem; }
+
+/* ---------- cabecera ---------- */
+.top {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  padding: 1rem var(--margen);
+  background: color-mix(in srgb, var(--hormigon) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--linea);
+}
+.marca { font-weight: 800; font-stretch: 125%; text-decoration: none; font-size: var(--t-1); }
+.top nav { display: flex; gap: clamp(1rem, 3vw, 2.25rem); }
+.top nav a { text-decoration: none; font-weight: 500; }
+.top nav a:hover { color: var(--azul); }
+
+/* ---------- hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  max-width: var(--max);
+  margin: 0 auto;
+}
+.hero-texto {
+  padding: clamp(3rem, 9vw, 7rem) var(--margen) clamp(2.5rem, 6vw, 4rem);
+  display: flex; flex-direction: column; justify-content: center; gap: 1.75rem;
+}
+.rol { font-weight: 600; color: var(--grafito); }
+.hero h1 { font-size: var(--t-display); max-width: 11ch; }
+.intro { font-size: var(--t-2); line-height: 1.5; max-width: 34em; color: var(--grafito); }
+.acciones { display: flex; flex-wrap: wrap; gap: .75rem; }
+.boton {
+  display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.4rem;
+  border: 2px solid var(--tinta); font-weight: 700; text-decoration: none;
+  transition: background-color .15s, color .15s;
+}
+.boton:hover { background: var(--tinta); color: var(--papel); }
+.boton-solido { background: var(--tinta); color: var(--papel); }
+.boton-solido:hover { background: var(--azul); border-color: var(--azul); }
+
+.datos { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 clamp(1.5rem, 4vw, 3.5rem); margin: 1rem 0 0; }
+.datos dt { font-size: var(--t-0); color: var(--grafito); }
+.datos dd { margin: 0; font-weight: 700; font-stretch: 112%; }
+
+.hero-foto { background: #000; aspect-ratio: 4 / 3; }
+.hero-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 88% 45%; }
+
+@media (min-width: 900px) {
+  .hero { grid-template-columns: 7fr 5fr; min-height: calc(100svh - 3.5rem); }
+  .hero-foto { aspect-ratio: auto; }
+  .hero-foto img { object-position: 72% 40%; }
+}
+
+/* ---------- secciones ---------- */
+.trabajos, .perfil, .contacto {
+  max-width: var(--max); margin: 0 auto;
+  padding: clamp(4rem, 9vw, 8rem) var(--margen);
+}
+.seccion-cabecera {
+  display: grid; gap: 1rem 3rem; align-items: end;
+  border-top: 2px solid var(--tinta); padding-top: 1.5rem;
+}
+.seccion-cabecera h2, .perfil h2, .contacto h2 { font-size: var(--t-4); }
+.seccion-cabecera p { max-width: 36em; color: var(--grafito); }
+@media (min-width: 900px) { .seccion-cabecera { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- filtros ---------- */
+.filtros { display: flex; flex-wrap: wrap; gap: .5rem; margin: 2.5rem 0 2rem; }
+.filtros button {
+  font: inherit; font-weight: 600; cursor: pointer;
+  background: transparent; color: var(--tinta);
+  border: 1px solid var(--linea); padding: .5rem .9rem; min-height: 2.75rem;
+}
+.filtros button span { color: var(--grafito); font-weight: 400; margin-left: .25rem; }
+.filtros button:hover { border-color: var(--tinta); }
+.filtros button[aria-pressed='true'] { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+.filtros button[aria-pressed='true'] span { color: var(--linea); }
+
+/* ---------- rejilla de proyectos ---------- */
+.rejilla { display: grid; gap: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 2.5vw, 2rem); grid-template-columns: 1fr; }
+@media (min-width: 640px) { .rejilla { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) {
+  .rejilla { grid-template-columns: repeat(6, 1fr); }
+  .proyecto { grid-column: span 2; }
+  .proyecto.grande { grid-column: span 3; }
+}
+.proyecto { display: flex; flex-direction: column; gap: .6rem; }
+.proyecto[hidden] { display: none; }
+.proyecto-enlace { text-decoration: none; display: flex; flex-direction: column; gap: .9rem; }
+.captura {
+  aspect-ratio: 16 / 10; overflow: hidden; background: var(--papel);
+  outline: 1px solid var(--linea); outline-offset: -1px;
+}
+.captura img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.proyecto-enlace:hover .captura img { transform: scale(1.025); }
+@media (prefers-reduced-motion: reduce) { .captura img { transition: none; } }
+.proyecto-cabecera { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.proyecto h3 { font-size: var(--t-3); }
+.proyecto.grande h3 { font-size: var(--t-4); }
+.proyecto-enlace:hover h3 { color: var(--azul); }
+.dominio { font-size: var(--t-0); color: var(--grafito); white-space: nowrap; }
+.proyecto-enlace:hover .dominio { text-decoration: underline; }
+.sector { font-weight: 600; font-size: var(--t-0); }
+.resumen { color: var(--grafito); max-width: 40em; }
+.servicios { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .25rem; }
+.servicios li { font-size: var(--t-0); border: 1px solid var(--linea); padding: .1rem .55rem; }
+
+/* ---------- perfil ---------- */
+.perfil {
+  display: grid; gap: clamp(2rem, 5vw, 4rem);
+  grid-template-columns: 1fr;
+  border-top: 2px solid var(--tinta);
+}
+.perfil-foto { background: #000; }
+.perfil-foto img { width: 100%; filter: grayscale(1); }
+.perfil-texto { display: flex; flex-direction: column; gap: 1.25rem; max-width: 38em; }
+.perfil-texto p { font-size: var(--t-2); line-height: 1.5; }
+.perfil-texto p + p { color: var(--grafito); font-size: var(--t-1); line-height: 1.6; }
+.perfil h3 { font-size: var(--t-1); font-stretch: 112%; margin-bottom: 1rem; letter-spacing: 0; }
+.perfil-servicios ul { display: grid; gap: 1.25rem; }
+.perfil-servicios li { display: grid; gap: .2rem; border-top: 1px solid var(--linea); padding-top: .9rem; }
+.perfil-servicios span { color: var(--grafito); }
+.perfil-trayectoria ol { display: grid; gap: .9rem; margin-bottom: 2.5rem; }
+.perfil-trayectoria li { display: grid; grid-template-columns: 7.5rem 1fr; column-gap: 1rem; border-top: 1px solid var(--linea); padding-top: .9rem; }
+.perfil-trayectoria li > :not(.periodo) { grid-column: 2; }
+.perfil-trayectoria .periodo { grid-row: span 2; color: var(--grafito); font-variant-numeric: tabular-nums; }
+.herramientas { color: var(--grafito); }
+
+@media (min-width: 900px) {
+  .perfil { grid-template-columns: 4fr 8fr; }
+  .perfil-foto { grid-row: span 2; align-self: start; position: sticky; top: 5rem; }
+  .perfil-servicios ul { grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+  .perfil-texto, .perfil-servicios, .perfil-trayectoria { grid-column: 2; }
+}
+
+/* ---------- contacto: el momento grande ---------- */
+.contacto { background: var(--tinta); color: var(--papel); max-width: none; }
+.contacto-in { max-width: calc(var(--max) - 2 * var(--margen)); margin: 0 auto; display: grid; gap: 1.5rem; }
+.contacto p { max-width: 36em; color: #b9b9b4; font-size: var(--t-2); }
+.email {
+  font-weight: 800; font-stretch: 125%; letter-spacing: -0.03em; line-height: 1;
+  font-size: clamp(1.5rem, 5.3vw, 5.5rem);
+  text-decoration: none; overflow-wrap: break-word; margin-top: 1rem;
+}
+.email:hover { color: #8f97ff; }
+.contacto-enlaces { display: flex; flex-wrap: wrap; gap: .75rem 2rem; font-weight: 600; margin-top: 1rem; }
+.contacto-enlaces a { text-underline-offset: .25em; }
+.contacto-enlaces a:hover { color: #8f97ff; }
+.contacto :focus-visible { outline-color: #8f97ff; }
+
+.pie { background: var(--tinta); color: #85857f; padding: 1.5rem var(--margen) 2.5rem; font-size: var(--t-0); }
+.pie p { max-width: calc(var(--max) - 2 * var(--margen)); margin: 0 auto; border-top: 1px solid #2c2c2c; padding-top: 1.5rem; }

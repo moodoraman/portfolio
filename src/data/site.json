@@ -1,0 +1,37 @@
+{
+  "nombre": "José Miguel",
+  "rol": "Diseñador gráfico y web · UI",
+  "seo_titulo": "José Miguel · Diseño web, UI e identidad visual",
+  "seo_descripcion": "Diseñador gráfico y web en Bilbao con más de 15 años creando webs, tiendas online e identidades de marca que se entienden a la primera.",
+  "hero_titulo": "Webs claras para marcas con algo que contar.",
+  "hero_texto": "Diseño y desarrollo webs, tiendas online e identidades de marca desde Bilbao. Más de 15 años convirtiendo lo que hace un negocio en una experiencia digital que se entiende a la primera.",
+  "hero_datos": [
+    { "etiqueta": "Experiencia", "valor": "+15 años" },
+    { "etiqueta": "Base", "valor": "Bilbao · Bizkaia" },
+    { "etiqueta": "Estado", "valor": "Disponible" }
+  ],
+  "trabajos_titulo": "Trabajo seleccionado",
+  "trabajos_texto": "Webs corporativas, tiendas online y sistemas de reserva. En casi todos llevé el proyecto entero: estructura, diseño, desarrollo y contenidos.",
+  "perfil_titulo": "Diseño con criterio, desarrollo con oficio.",
+  "perfil_texto": "Soy diseñador gráfico y web. Desde 2008 trabajo en Denocheydia creando identidades de marca y llevando sitios web de la primera idea a la publicación. Antes dirigí el departamento de diseño de K2 Software, donde también trabajé SEO y social media.\n\nMe formé en artes gráficas y en medios audiovisuales, y eso se nota: cuido la composición, la tipografía y la imagen tanto como la usabilidad. Mi objetivo en cada proyecto es el mismo: que la web explique bien el negocio y que usarla no cueste.",
+  "servicios": [
+    { "titulo": "Diseño web y UI/UX", "texto": "Arquitectura de la información, wireframes e interfaces responsive pensadas para el usuario real." },
+    { "titulo": "Desarrollo WordPress", "texto": "Webs a medida con WordPress, Elementor Pro y maquetación HTML5/CSS3 limpia y mantenible." },
+    { "titulo": "Tiendas online", "texto": "E-commerce con WooCommerce: catálogo, fichas de producto y procesos de compra sin fricción." },
+    { "titulo": "Identidad de marca", "texto": "Logotipos, sistemas visuales y piezas on y offline coherentes con la marca." }
+  ],
+  "experiencia": [
+    { "periodo": "2008 — hoy", "puesto": "Diseñador gráfico y web", "empresa": "Denocheydia" },
+    { "periodo": "2006 — 2012", "puesto": "Responsable del departamento de diseño", "empresa": "K2 Software" },
+    { "periodo": "2005", "puesto": "Auxiliar de diseño gráfico", "empresa": "Bitart" }
+  ],
+  "herramientas": ["Adobe CC", "WordPress", "WooCommerce", "Elementor Pro", "HTML5 / CSS3", "SEO"],
+  "contacto_titulo": "¿Hablamos?",
+  "contacto_texto": "Estoy abierto a incorporarme a un equipo o a colaborar en proyectos donde el diseño tenga peso. Si crees que encajo, escríbeme.",
+  "email": "josemm.cv@gmail.com",
+  "telefono": "+34 653 73 99 24",
+  "cv": "files/jose-miguel-cv.pdf",
+  "redes": [
+    { "nombre": "LinkedIn", "url": "https://www.linkedin.com/in/moodoraman" }
+  ]
+}
