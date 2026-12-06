@@ -1,0 +1,35 @@
+{
+  "trayectoria_titulo": "Trayectoria",
+  "experiencia": [
+    {
+      "periodo": "2008 — Actualidad",
+      "puesto": "Diseñador gráfico y diseñador web",
+      "empresa": "Denocheydia",
+      "texto": "Diseño y desarrollo web, maquetación HTML5/CSS3 responsive, plantillas WordPress y e-commerce, e identidad de marca online y offline. Instructor en el módulo de Formación en Centros de Trabajo."
+    },
+    {
+      "periodo": "2006 — 2012",
+      "puesto": "Responsable del Departamento de Diseño Gráfico",
+      "empresa": "K2 Software",
+      "texto": "Dirección del área de diseño: imagen corporativa, diseño y maquetación web (HTML/CSS, ASPX), plantillas Joomla, SEO/SEM, social media y consultoría."
+    },
+    {
+      "periodo": "2005",
+      "puesto": "Auxiliar de diseño gráfico",
+      "empresa": "Bitart",
+      "texto": ""
+    }
+  ],
+  "formacion": [
+    {
+      "periodo": "1999",
+      "titulo": "Especialista en Artes Gráficas, Composición",
+      "centro": "Instituto Emilio Campuzano, Bilbao"
+    },
+    {
+      "periodo": "1996",
+      "titulo": "Técnico Especialista en Medios Audiovisuales",
+      "centro": "Instituto de Formación Profesional de Erandio"
+    }
+  ]
+}

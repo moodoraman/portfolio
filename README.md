@@ -18,8 +18,8 @@ En el panel tienes:
 ## Dónde está cada cosa
 
 - `src/content/proyectos/<proyecto>/index.md` + `captura.jpg`: cada proyecto.
-- `src/data/site.json`: todos los textos generales.
-- `src/assets/`: fotos del hero y del perfil.
+- `src/data/*.json`: textos de cada sección (portada, perfil, proyectos, trayectoria, contacto, general).
+- `src/assets/`: fotos de portada y perfil (se cambian desde el panel).
 - `src/styles/global.css`: diseño (colores y tipografía en las variables del principio: tonos oscuros, dorado, Playfair Display y Lato).
 - `public/files/`: CV en PDF y otros archivos descargables.
 

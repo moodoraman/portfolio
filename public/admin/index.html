@@ -4,7 +4,33 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>Panel de edición · Portfolio</title>
+    <title>J.Miguel · Panel</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="../favicon.ico" sizes="32x32" />
+    <style>
+      /* Colores de marca en el panel: dorado #c0a060 y azul noche #0e1116 */
+      :root,
+      :root[data-theme] {
+        --sui-base-hue: 40;
+        --sui-primary-accent-color: #c0a060;
+        --sui-primary-accent-color-light: #cfb47a;
+        --sui-primary-accent-color-dark: #a88a4c;
+        --sui-primary-accent-color-text: #8a6d32;
+        --sui-primary-accent-color-inverted: #0e1116;
+        --sui-font-family-default: 'Lato', system-ui, sans-serif;
+        --sui-button-primary-background-color: #c0a060;
+        --sui-button-primary-border-color: #c0a060;
+        --sui-button-primary-foreground-color: #0e1116;
+      }
+      :root[data-theme='dark'] {
+        --sui-primary-accent-color-text: #d9bf86;
+        --sui-primary-background-color: #0e1116;
+        --sui-secondary-background-color: #161a22;
+        --sui-tertiary-background-color: #1d222c;
+      }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@700&display=swap" />
   </head>
   <body>
     <script src="https://unpkg.com/@sveltia/cms@5/dist/sveltia-cms.js"></script>
