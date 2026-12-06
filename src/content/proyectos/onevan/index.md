@@ -10,6 +10,5 @@ servicios:
 resumen: "Alquiler de autocaravanas y campers en Alicante. Reserva por fechas integrada en la portada, rutas y experiencias para inspirar el viaje."
 imagen: ./captura.jpg
 orden: 190
-destacado: false
 publicado: true
 ---

@@ -1,37 +1,35 @@
 {
   "nombre": "José Miguel",
-  "rol": "Diseñador gráfico y web · UI",
-  "seo_titulo": "José Miguel · Diseño web, UI e identidad visual",
-  "seo_descripcion": "Diseñador gráfico y web en Bilbao con más de 15 años creando webs, tiendas online e identidades de marca que se entienden a la primera.",
-  "hero_titulo": "Webs claras para marcas con algo que contar.",
-  "hero_texto": "Diseño y desarrollo webs, tiendas online e identidades de marca desde Bilbao. Más de 15 años convirtiendo lo que hace un negocio en una experiencia digital que se entiende a la primera.",
-  "hero_datos": [
+  "logo": "J.Miguel",
+  "seo_titulo": "José Miguel · Diseñador gráfico y web UI/UX",
+  "seo_descripcion": "Portfolio de José Miguel, diseñador gráfico y web con más de 15 años de experiencia en UI/UX, desarrollo WordPress, e-commerce e identidad de marca.",
+  "hero_titulo": "Diseño Digital & UI/UX",
+  "hero_texto": "Diseñador gráfico y web con más de 15 años de trayectoria. Diseño y desarrollo interfaces, sitios web y tiendas online cuidando a la vez la identidad de marca, la experiencia de usuario y el detalle técnico.",
+  "sobre_texto": "Diseñador gráfico y UI especializado en crear interfaces usables, atractivas y funcionales. Desde 2008 llevo proyectos web completos en Denocheydia, de la arquitectura de la información y la identidad visual al desarrollo y la publicación. Antes dirigí el departamento de diseño de K2 Software.\n\nMi formación en artes gráficas y medios audiovisuales marca mi forma de trabajar: cuido la composición, la tipografía y la imagen con el mismo rigor que la usabilidad y el código.",
+  "stack": ["Adobe CC", "WordPress", "WooCommerce", "Elementor Pro", "HTML5 / CSS3", "Responsive", "SEO"],
+  "datos": [
+    { "etiqueta": "Email", "valor": "josemm.cv@gmail.com" },
+    { "etiqueta": "Ubicación", "valor": "Bilbao" },
     { "etiqueta": "Experiencia", "valor": "+15 años" },
-    { "etiqueta": "Base", "valor": "Bilbao · Bizkaia" },
-    { "etiqueta": "Estado", "valor": "Disponible" }
+    { "etiqueta": "Especialidad", "valor": "UI/UX & Web Design" }
   ],
-  "trabajos_titulo": "Trabajo seleccionado",
-  "trabajos_texto": "Webs corporativas, tiendas online y sistemas de reserva. En casi todos llevé el proyecto entero: estructura, diseño, desarrollo y contenidos.",
-  "perfil_titulo": "Diseño con criterio, desarrollo con oficio.",
-  "perfil_texto": "Soy diseñador gráfico y web. Desde 2008 trabajo en Denocheydia creando identidades de marca y llevando sitios web de la primera idea a la publicación. Antes dirigí el departamento de diseño de K2 Software, donde también trabajé SEO y social media.\n\nMe formé en artes gráficas y en medios audiovisuales, y eso se nota: cuido la composición, la tipografía y la imagen tanto como la usabilidad. Mi objetivo en cada proyecto es el mismo: que la web explique bien el negocio y que usarla no cueste.",
-  "servicios": [
-    { "titulo": "Diseño web y UI/UX", "texto": "Arquitectura de la información, wireframes e interfaces responsive pensadas para el usuario real." },
-    { "titulo": "Desarrollo WordPress", "texto": "Webs a medida con WordPress, Elementor Pro y maquetación HTML5/CSS3 limpia y mantenible." },
-    { "titulo": "Tiendas online", "texto": "E-commerce con WooCommerce: catálogo, fichas de producto y procesos de compra sin fricción." },
-    { "titulo": "Identidad de marca", "texto": "Logotipos, sistemas visuales y piezas on y offline coherentes con la marca." }
-  ],
+  "trabajos_titulo": "Proyectos Destacados",
+  "trabajos_texto": "Una selección de webs corporativas, tiendas online y plataformas de reserva en las que he llevado el diseño y el desarrollo.",
+  "trayectoria_titulo": "Trayectoria",
   "experiencia": [
-    { "periodo": "2008 — hoy", "puesto": "Diseñador gráfico y web", "empresa": "Denocheydia" },
-    { "periodo": "2006 — 2012", "puesto": "Responsable del departamento de diseño", "empresa": "K2 Software" },
-    { "periodo": "2005", "puesto": "Auxiliar de diseño gráfico", "empresa": "Bitart" }
+    { "periodo": "2008 — Actualidad", "puesto": "Diseñador gráfico y diseñador web", "empresa": "Denocheydia", "texto": "Diseño y desarrollo web, maquetación HTML5/CSS3 responsive, plantillas WordPress y e-commerce, e identidad de marca online y offline. Instructor en el módulo de Formación en Centros de Trabajo." },
+    { "periodo": "2006 — 2012", "puesto": "Responsable del Departamento de Diseño Gráfico", "empresa": "K2 Software", "texto": "Dirección del área de diseño: imagen corporativa, diseño y maquetación web (HTML/CSS, ASPX), plantillas Joomla, SEO/SEM, social media y consultoría." },
+    { "periodo": "2005", "puesto": "Auxiliar de diseño gráfico", "empresa": "Bitart", "texto": "" }
   ],
-  "herramientas": ["Adobe CC", "WordPress", "WooCommerce", "Elementor Pro", "HTML5 / CSS3", "SEO"],
+  "formacion": [
+    { "periodo": "1999", "titulo": "Especialista en Artes Gráficas, Composición", "centro": "Instituto Emilio Campuzano, Bilbao" },
+    { "periodo": "1996", "titulo": "Técnico Especialista en Medios Audiovisuales", "centro": "Instituto de Formación Profesional de Erandio" }
+  ],
   "contacto_titulo": "¿Hablamos?",
-  "contacto_texto": "Estoy abierto a incorporarme a un equipo o a colaborar en proyectos donde el diseño tenga peso. Si crees que encajo, escríbeme.",
+  "contacto_texto": "Busco incorporarme a equipos y proyectos donde mi experiencia en diseño y desarrollo web aporte valor. Si mi perfil encaja con lo que necesitas, estaré encantado de conversar.",
   "email": "josemm.cv@gmail.com",
   "telefono": "+34 653 73 99 24",
+  "linkedin": "https://www.linkedin.com/in/moodoraman",
   "cv": "files/jose-miguel-cv.pdf",
-  "redes": [
-    { "nombre": "LinkedIn", "url": "https://www.linkedin.com/in/moodoraman" }
-  ]
+  "redes": []
 }

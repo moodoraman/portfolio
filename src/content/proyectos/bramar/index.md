@@ -10,6 +10,5 @@ servicios:
 resumen: "Web muy visual para un local de brunch y café de especialidad. Transmite la esencia del espacio y permite consultar la carta en segundos desde el móvil."
 imagen: ./captura.jpg
 orden: 120
-destacado: false
 publicado: true
 ---

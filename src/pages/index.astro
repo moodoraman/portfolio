@@ -7,147 +7,189 @@ import hero from '../assets/hero.jpg';
 import retrato from '../assets/retrato.jpg';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const proyectos = (await getCollection('proyectos', ({ data }) => data.publicado))
-  .sort((a, b) => a.data.orden - b.data.orden);
-const destacados = proyectos.filter((p) => p.data.destacado);
-const resto = proyectos.filter((p) => !p.data.destacado);
-
-const categorias = ['Web corporativa', 'Tienda online', 'Reservas', 'Hostelería']
-  .map((c) => ({ nombre: c, total: proyectos.filter((p) => p.data.categoria === c).length }))
-  .filter((c) => c.total > 0);
+const proyectos = (await getCollection('proyectos', ({ data }) => data.publicado)).sort(
+  (a, b) => a.data.orden - b.data.orden,
+);
 
 const parrafos = (t: string) => t.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
-const dominio = (u?: string) => (u ? new URL(u).hostname.replace(/^www\./, '') : '');
 const tel = site.telefono.replace(/[^+\d]/g, '');
 const cv = site.cv ? (site.cv.startsWith('http') ? site.cv : base + site.cv.replace(/^\//, '')) : '';
+
+// "J.Miguel" -> J<span>.</span>Miguel ; "Diseño Digital & UI/UX" -> el "&" en dorado
+const [logoA, ...logoB] = site.logo.split('.');
+const tituloPartes = site.hero_titulo.split('&');
+const sizesCard = '(min-width: 1400px) 25vw, (min-width: 900px) 33vw, (min-width: 600px) 50vw, 100vw';
 ---
 <Base>
-  <header class="top">
-    <a class="marca" href={base}>{site.nombre}</a>
-    <nav aria-label="Principal">
-      <a href="#trabajos">Trabajos</a>
-      <a href="#perfil">Perfil</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
+  <nav class="navbar" id="navbar" aria-label="Principal">
+    <div class="container">
+      <a href={base} class="logo">{logoB.length ? <>{logoA}<span>.</span>{logoB.join('.')}</> : site.logo}</a>
+      <div class="nav-links">
+        <a href="#sobre-mi">Perfil</a>
+        <a href="#proyectos">Trabajos</a>
+        <a href="#trayectoria">Trayectoria</a>
+        <a href="#contacto">Contacto</a>
+        {site.linkedin && <a href={site.linkedin} target="_blank" rel="noopener noreferrer" class="nav-linkedin">LinkedIn</a>}
+      </div>
+    </div>
+  </nav>
+
+  <header id="inicio" class="hero">
+    <Image src={hero} alt="" class="hero-bg" widths={[800, 1400, 2000]} sizes="100vw" loading="eager" />
+    <div class="container hero-content reveal">
+      <p class="hero-nombre">{site.nombre}</p>
+      <h1 class="main-title">
+        {tituloPartes.length > 1
+          ? <>{tituloPartes[0].trim()}<br /><span class="highlight">&amp;</span> {tituloPartes.slice(1).join('&').trim()}</>
+          : site.hero_titulo}
+      </h1>
+      <p>{site.hero_texto}</p>
+      <div class="hero-botones">
+        {cv && <a href={cv} target="_blank" rel="noopener noreferrer" class="btn btn-primary">Ver Currículum PDF</a>}
+        {site.linkedin && <a href={site.linkedin} target="_blank" rel="noopener noreferrer" class="btn btn-outline">Perfil en LinkedIn</a>}
+      </div>
+    </div>
   </header>
 
   <main id="contenido">
-    <section class="hero" aria-labelledby="hero-titulo">
-      <div class="hero-texto">
-        <p class="rol">{site.rol}</p>
-        <h1 id="hero-titulo">{site.hero_titulo}</h1>
-        <p class="intro">{site.hero_texto}</p>
-        <div class="acciones">
-          <a class="boton boton-solido" href="#trabajos">Ver trabajos</a>
-          {cv && <a class="boton" href={cv} target="_blank" rel="noopener">Descargar CV (PDF)</a>}
+    <section id="sobre-mi" class="about">
+      <div class="container">
+        <div class="about-card reveal">
+          <div class="profile-image-wrapper">
+            <Image src={retrato} alt={`${site.nombre}, retrato profesional`} class="profile-img" widths={[400, 800]} sizes="(min-width: 1100px) 400px, 100vw" />
+          </div>
+          <div class="about-text">
+            <h2>{site.nombre}</h2>
+            {parrafos(site.sobre_texto).map((t) => <p>{t}</p>)}
+
+            <div class="tech-stack-title">Stack Principal</div>
+            <div class="tech-stack">
+              {site.stack.map((s) => <span>{s}</span>)}
+            </div>
+
+            <div class="about-info">
+              {site.datos.map((d) => <p><span>{d.etiqueta}:</span> {d.valor}</p>)}
+            </div>
+          </div>
         </div>
-        <dl class="datos">
-          {site.hero_datos.map((d) => (
-            <div><dt>{d.etiqueta}</dt><dd>{d.valor}</dd></div>
-          ))}
-        </dl>
       </div>
-      <figure class="hero-foto">
-        <Image src={hero} alt={`Retrato de ${site.nombre}`} widths={[480, 760, 1100]} sizes="(min-width: 900px) 42vw, 100vw" loading="eager" fetchpriority="high" />
-      </figure>
     </section>
 
-    <section id="trabajos" class="trabajos" aria-labelledby="trabajos-titulo">
-      <div class="seccion-cabecera">
-        <h2 id="trabajos-titulo">{site.trabajos_titulo}</h2>
-        <p>{site.trabajos_texto}</p>
-      </div>
+    <section id="proyectos" class="portfolio">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>{site.trabajos_titulo}</h2>
+          <p>{site.trabajos_texto}</p>
+        </div>
 
-      <div class="filtros" role="group" aria-label="Filtrar proyectos por tipo">
-        <button type="button" data-filtro="todos" aria-pressed="true">Todos <span>{proyectos.length}</span></button>
-        {categorias.map((c) => (
-          <button type="button" data-filtro={c.nombre} aria-pressed="false">{c.nombre} <span>{c.total}</span></button>
-        ))}
+        <div class="project-grid">
+          {proyectos.map((p) => (
+            <article class="project-card reveal">
+              <div class="card-image-wrapper">
+                {p.data.url ? (
+                  <a href={p.data.url} target="_blank" rel="noopener noreferrer" tabindex="-1">
+                    <Image src={p.data.imagen} alt={`Captura web ${p.data.titulo}`} class="card-image" widths={[480, 800]} sizes={sizesCard} />
+                  </a>
+                ) : (
+                  <Image src={p.data.imagen} alt={`Captura web ${p.data.titulo}`} class="card-image" widths={[480, 800]} sizes={sizesCard} />
+                )}
+              </div>
+              <div class="card-content">
+                <h3 class="card-title">
+                  {p.data.url ? <a href={p.data.url} target="_blank" rel="noopener noreferrer">{p.data.titulo}</a> : p.data.titulo}
+                </h3>
+                {p.data.sector && <p class="card-sector">{p.data.sector}</p>}
+                <p class="card-desc">{p.data.resumen}</p>
+                <div class="card-tags">
+                  {p.data.servicios.map((s) => <span>{s}</span>)}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
+    </section>
 
-      <ul class="rejilla" id="rejilla">
-        {[...destacados, ...resto].map((p) => (
-          <li class:list={['proyecto', { grande: p.data.destacado }]} data-categoria={p.data.categoria}>
-            <a href={p.data.url} target="_blank" rel="noopener" class="proyecto-enlace">
-              <div class="captura">
-                <Image src={p.data.imagen} alt={`Página de inicio de ${p.data.titulo}`} widths={[480, 800, 1200]} sizes={p.data.destacado ? '(min-width: 900px) 46vw, 100vw' : '(min-width: 1100px) 30vw, (min-width: 640px) 46vw, 100vw'} />
-              </div>
-              <div class="proyecto-cabecera">
-                <h3>{p.data.titulo}</h3>
-                <span class="dominio">{dominio(p.data.url)}</span>
-              </div>
-            </a>
-            {p.data.sector && <p class="sector">{p.data.sector}</p>}
-            <p class="resumen">{p.data.resumen}</p>
-            {p.data.servicios.length > 0 && (
-              <ul class="servicios" aria-label="Qué hice">
-                {p.data.servicios.map((s) => <li>{s}</li>)}
-              </ul>
+    <section id="trayectoria" class="trayectoria">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>{site.trayectoria_titulo}</h2>
+        </div>
+        <div class="trayectoria-grid">
+          <div class="trayectoria-bloque reveal">
+            <h3>Experiencia profesional</h3>
+            <ol class="timeline">
+              {site.experiencia.map((e) => (
+                <li>
+                  <span class="periodo">{e.periodo}</span>
+                  <strong>{e.puesto}</strong>
+                  <span class="empresa">{e.empresa}</span>
+                  {e.texto && <p>{e.texto}</p>}
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div class="trayectoria-bloque reveal">
+            <h3>Formación</h3>
+            <ol class="timeline">
+              {site.formacion.map((f) => (
+                <li>
+                  <span class="periodo">{f.periodo}</span>
+                  <strong>{f.titulo}</strong>
+                  <span class="empresa">{f.centro}</span>
+                </li>
+              ))}
+            </ol>
+            {site.linkedin && (
+              <a href={site.linkedin} target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-small">Ver perfil completo en LinkedIn</a>
             )}
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <section id="perfil" class="perfil" aria-labelledby="perfil-titulo">
-      <figure class="perfil-foto">
-        <Image src={retrato} alt={`${site.nombre}, con los brazos cruzados`} widths={[400, 700]} sizes="(min-width: 900px) 30vw, 100vw" />
-      </figure>
-      <div class="perfil-texto">
-        <h2 id="perfil-titulo">{site.perfil_titulo}</h2>
-        {parrafos(site.perfil_texto).map((t) => <p>{t}</p>)}
-      </div>
-
-      <div class="perfil-servicios">
-        <h3>Qué hago</h3>
-        <ul>
-          {site.servicios.map((s) => (
-            <li><strong>{s.titulo}</strong><span>{s.texto}</span></li>
-          ))}
-        </ul>
-      </div>
-
-      <div class="perfil-trayectoria">
-        <h3>Trayectoria</h3>
-        <ol>
-          {site.experiencia.map((e) => (
-            <li><span class="periodo">{e.periodo}</span><strong>{e.puesto}</strong><span>{e.empresa}</span></li>
-          ))}
-        </ol>
-        <h3>Herramientas</h3>
-        <p class="herramientas">{site.herramientas.join(', ')}</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="contacto" class="contacto" aria-labelledby="contacto-titulo">
-      <div class="contacto-in">
-      <h2 id="contacto-titulo">{site.contacto_titulo}</h2>
-      <p>{site.contacto_texto}</p>
-      <a class="email" href={`mailto:${site.email}`}>{site.email.split('@')[0]}@<wbr />{site.email.split('@')[1]}</a>
-      <ul class="contacto-enlaces">
-        <li><a href={`tel:${tel}`}>{site.telefono}</a></li>
-        {site.redes.map((r) => <li><a href={r.url} target="_blank" rel="noopener">{r.nombre}</a></li>)}
-        {cv && <li><a href={cv} target="_blank" rel="noopener">Currículum en PDF</a></li>}
-      </ul>
+    <section id="contacto" class="contact reveal">
+      <div class="container contact-content">
+        <h2>{site.contacto_titulo}</h2>
+        <p>{site.contacto_texto}</p>
+        <div class="contact-links">
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <a href={`tel:${tel}`}>{site.telefono}</a>
+          {site.linkedin && <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>}
+          {site.redes.map((r: { nombre: string; url: string }) => <a href={r.url} target="_blank" rel="noopener noreferrer">{r.nombre}</a>)}
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="pie">
-    <p>© {new Date().getFullYear()} {site.nombre}. Diseñado y desarrollado por mí.</p>
+  <footer>
+    <div class="container">
+      <p>&copy; {new Date().getFullYear()} {site.nombre}. Diseñador Gráfico & Web UI.</p>
+    </div>
   </footer>
 
   <script>
-    const botones = document.querySelectorAll<HTMLButtonElement>('[data-filtro]');
-    const items = document.querySelectorAll<HTMLElement>('#rejilla > .proyecto');
-    botones.forEach((b) =>
-      b.addEventListener('click', () => {
-        const f = b.dataset.filtro;
-        botones.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-        items.forEach((li) => {
-          li.hidden = f !== 'todos' && li.dataset.categoria !== f;
-        });
-      }),
-    );
+    const navbar = document.getElementById('navbar')!;
+    const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 80);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const els = document.querySelectorAll('.reveal');
+    if (reduce || !('IntersectionObserver' in window)) {
+      els.forEach((el) => el.classList.add('active'));
+    } else {
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('active');
+              io.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.15, rootMargin: '0px 0px -50px 0px' },
+      );
+      els.forEach((el) => io.observe(el));
+    }
   </script>
 </Base>

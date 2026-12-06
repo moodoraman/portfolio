@@ -14,7 +14,6 @@ const proyectos = defineCollection({
       resumen: z.string(),
       imagen: image(),
       orden: z.number().default(100),
-      destacado: z.boolean().default(false),
       publicado: z.boolean().default(true),
     }),
 });

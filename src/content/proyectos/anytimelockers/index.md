@@ -10,6 +10,5 @@ servicios:
 resumen: "Plataforma de reserva de taquillas inteligentes. El recorrido completo, de elegir ubicación a pagar, está diseñado para hacerse con el móvil en la mano y en menos de un minuto."
 imagen: ./captura.jpg
 orden: 40
-destacado: true
 publicado: true
 ---

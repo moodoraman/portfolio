@@ -10,6 +10,5 @@ servicios:
 resumen: "Reserva de consignas con enfoque mobile first: checkout corto, sin registros innecesarios y con la información clave siempre visible."
 imagen: ./captura.jpg
 orden: 70
-destacado: false
 publicado: true
 ---
