@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>José Miguel · CV · Diseñador Web UI/UX y Diseñador Gráfico</title>
+<meta name="author" content="José Miguel">
+<meta name="description" content="Currículum de José Miguel, diseñador web UI/UX y diseñador gráfico en Bilbao.">
+<link rel="stylesheet" href="../node_modules/@fontsource/playfair-display/700.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/playfair-display/900.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/lato/300.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/lato/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/lato/700.css">
+<style>
+  :root {
+    --oscuro: #0e1116;
+    --claro: #f0f3f6;
+    --apagado: #94a3b8;
+    --dorado: #c0a060;
+    --dorado-texto: #8a6a28;   /* dorado legible sobre blanco */
+    --tinta: #1d222b;
+    --gris: #5b6472;
+    --linea: #e3e0d8;
+    --lateral: 66mm;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body {
+    font-family: 'Lato', sans-serif;
+    font-size: 9.4pt;
+    line-height: 1.5;
+    color: var(--tinta);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  a { color: inherit; text-decoration: none; }
+  svg.i { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+  .page {
+    width: 210mm;
+    height: 297mm;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: var(--lateral) 1fr;
+    grid-template-rows: auto 1fr auto;
+    break-after: page;
+    background: linear-gradient(90deg, var(--oscuro) var(--lateral), #fff var(--lateral));
+  }
+  .page:last-child { break-after: auto; }
+
+  /* ---------- Cabecera con foto fundida ---------- */
+  .cabecera {
+    grid-column: 1 / -1;
+    background: var(--oscuro);
+    color: var(--claro);
+    position: relative;
+    height: 78mm;
+  }
+  .cabecera .foto {
+    position: absolute;
+    left: 0; top: 0;
+    width: 100mm;
+    height: 100%;
+    object-fit: cover;
+    object-position: 46% 22%;
+    filter: grayscale(100%) contrast(1.08) brightness(.95);
+    mix-blend-mode: lighten;
+    -webkit-mask-image: linear-gradient(to right, #000 52%, transparent 98%), linear-gradient(to bottom, #000 62%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, #000 52%, transparent 98%), linear-gradient(to bottom, #000 62%, transparent 100%);
+    mask-composite: intersect;
+  }
+  .cabecera .identidad { position: absolute; left: 88mm; right: 14mm; bottom: 11mm; }
+  .nombre {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 38pt;
+    line-height: 1;
+    letter-spacing: -0.5pt;
+  }
+  .nombre span { color: var(--dorado); }
+  .puesto {
+    margin-top: 4.5mm;
+    font-weight: 700;
+    font-size: 8.4pt;
+    letter-spacing: 1.8pt;
+    text-transform: uppercase;
+    color: var(--dorado);
+  }
+  .claim { margin-top: 3.5mm; font-weight: 300; font-size: 10pt; color: var(--apagado); }
+  .cabecera-mini {
+    grid-column: 1 / -1;
+    background: var(--oscuro);
+    color: var(--claro);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8mm 14mm 6mm 12mm;
+  }
+  .cabecera-mini .nombre { font-size: 18pt; }
+  .cabecera-mini .puesto { margin: 0; }
+
+  /* ---------- Lateral ---------- */
+  .lateral { color: var(--claro); padding: 4mm 8mm 8mm 12mm; font-size: 8.8pt; }
+  .page + .page .lateral { padding-top: 10mm; }
+  .lateral h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 12pt;
+    margin-bottom: 3.2mm;
+    padding-bottom: 1.6mm;
+    border-bottom: 0.3mm solid rgba(192, 160, 96, .55);
+  }
+  .lateral section + section { margin-top: 6mm; }
+
+  .contacto { list-style: none; }
+  .contacto li { display: flex; align-items: center; gap: 2.8mm; }
+  .contacto li + li { margin-top: 2.4mm; }
+  .ico {
+    flex: none;
+    width: 6.6mm; height: 6.6mm;
+    border-radius: 50%;
+    border: 0.3mm solid var(--dorado);
+    color: var(--dorado);
+    padding: 1.35mm;
+    display: grid;
+    place-items: center;
+  }
+  .contacto a, .contacto span.v { color: var(--claro); line-height: 1.3; }
+
+  ul.aros { list-style: none; }
+  ul.aros li { padding-left: 4mm; position: relative; color: #d5dbe3; }
+  ul.aros li + li { margin-top: 1.4mm; }
+  ul.aros li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0.5em;
+    width: 1.5mm; height: 1.5mm;
+    border-radius: 50%;
+    border: 0.3mm solid var(--dorado);
+  }
+
+  /* Herramientas: monogramas en aro, agrupados */
+  .grupo + .grupo { margin-top: 3.6mm; }
+  .grupo .etiqueta {
+    display: block;
+    font-size: 6.6pt;
+    letter-spacing: 1.4pt;
+    text-transform: uppercase;
+    color: var(--apagado);
+    font-weight: 700;
+    margin-bottom: 2mm;
+  }
+  .tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm 1mm; }
+  .tool { text-align: center; }
+  .tool b {
+    display: grid;
+    place-items: center;
+    width: 8.6mm; height: 8.6mm;
+    margin: 0 auto 1mm;
+    border-radius: 50%;
+    border: 0.35mm solid var(--dorado);
+    color: var(--dorado);
+    font-size: 7.6pt;
+    font-weight: 700;
+    letter-spacing: .2pt;
+  }
+  .tool span { display: block; font-size: 6.4pt; line-height: 1.2; color: #c9d0da; }
+
+  .nivel { display: flex; justify-content: space-between; align-items: center; color: #d5dbe3; }
+  .nivel + .nivel { margin-top: 1.8mm; }
+  .puntos { display: flex; gap: 1mm; }
+  .puntos i { width: 2mm; height: 2mm; border-radius: 50%; border: 0.3mm solid var(--dorado); }
+  .puntos i.on { background: var(--dorado); }
+
+  /* ---------- Principal ---------- */
+  .principal { padding: 9mm 14mm 6mm 9mm; }
+  .page + .page .principal { padding-top: 10mm; }
+  .principal h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 15pt;
+    color: var(--oscuro);
+    display: flex;
+    align-items: center;
+    gap: 3mm;
+    margin-bottom: 3.6mm;
+  }
+  .principal h2::after { content: ''; flex: 1; height: 0.3mm; background: var(--dorado); opacity: .7; }
+  .principal section + section { margin-top: 7mm; }
+  .perfil p { color: #333a45; }
+  .perfil p + p { margin-top: 2mm; }
+  .perfil strong { color: var(--oscuro); }
+
+  .item { position: relative; padding-left: 5.5mm; }
+  .item::before {
+    content: '';
+    position: absolute;
+    left: 1.05mm; top: 3.6mm; bottom: -4.2mm;
+    width: 0.3mm;
+    background: var(--linea);
+  }
+  .item::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 1.2mm;
+    width: 2.4mm; height: 2.4mm;
+    border-radius: 50%;
+    border: 0.45mm solid var(--dorado);
+    background: #fff;
+  }
+  .item:last-child::before { display: none; }
+  .item + .item { margin-top: 5mm; }
+  .cab { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .cab h3 { font-size: 10.6pt; font-weight: 700; color: var(--oscuro); line-height: 1.3; }
+  .fecha { font-size: 7.8pt; font-weight: 700; letter-spacing: 1pt; text-transform: uppercase; color: var(--dorado-texto); white-space: nowrap; }
+  .empresa { font-size: 9pt; color: var(--gris); margin-top: 0.4mm; }
+  .empresa b { color: var(--tinta); }
+  .item p.resumen { margin-top: 1.6mm; color: #333a45; }
+  .item ul { margin-top: 1.6mm; list-style: none; }
+  .item li { color: #333a45; padding-left: 3.6mm; position: relative; }
+  .item li + li { margin-top: 0.8mm; }
+  .item li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0.55em;
+    width: 1.4mm; height: 1.4mm;
+    border-radius: 50%;
+    background: var(--dorado);
+  }
+
+  .enlaces { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .enlace { background: var(--oscuro); color: var(--claro); border-radius: 2mm; padding: 5mm 5mm 4.5mm; display: block; }
+  .enlace .ico { width: 9mm; height: 9mm; padding: 2mm; margin-bottom: 3mm; }
+  .enlace strong { display: block; font-family: 'Playfair Display', serif; font-size: 12pt; margin-bottom: 1.2mm; }
+  .enlace p { font-size: 8.4pt; color: #c9d0da; line-height: 1.45; }
+  .enlace .url { display: block; margin-top: 3mm; font-size: 8pt; font-weight: 700; color: var(--dorado); letter-spacing: .3pt; }
+
+  /* ---------- Pie con iconos ---------- */
+  .pie { grid-column: 1 / -1; display: grid; grid-template-columns: var(--lateral) 1fr; }
+  .pie .r {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 14mm 0 9mm;
+    padding: 3.4mm 0 7mm;
+    border-top: 0.3mm solid var(--linea);
+  }
+  .pie ul { list-style: none; display: flex; gap: 5mm; }
+  .pie li { display: flex; align-items: center; gap: 1.6mm; font-size: 7.6pt; color: var(--tinta); }
+  .pie .ico { width: 5.2mm; height: 5.2mm; padding: 1mm; color: var(--dorado-texto); border-color: var(--dorado); }
+  .pie .num { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 11pt; color: var(--dorado-texto); }
+</style>
+</head>
+<body>
+
+<!-- Iconos de línea -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.4-2.6S16 11.3 16 13v3"/></symbol>
+  <symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></symbol>
+</svg>
+
+<!-- ======================= PÁGINA 1 ======================= -->
+<div class="page">
+  <header class="cabecera">
+    <img class="foto" src="../src/assets/retrato.jpg" alt="José Miguel">
+    <div class="identidad">
+      <h1 class="nombre">José Miguel<span>.</span></h1>
+      <p class="puesto">Diseñador Web UI/UX Senior · Diseñador Gráfico</p>
+      <p class="claim">Más de 20 años convirtiendo marcas en sitios web claros, usables y bien construidos.</p>
+    </div>
+  </header>
+
+  <aside class="lateral">
+    <section>
+      <h2>Contacto</h2>
+      <ul class="contacto">
+        <li><span class="ico"><svg class="i"><use href="#i-tel"/></svg></span><a href="tel:+34653739924">+34 653 73 99 24</a></li>
+        <li><span class="ico"><svg class="i"><use href="#i-mail"/></svg></span><a href="mailto:josemm.cv@gmail.com">josemm.cv@gmail.com</a></li>
+        <li><span class="ico"><svg class="i"><use href="#i-pin"/></svg></span><span class="v">Bilbao, Bizkaia</span></li>
+        <li><span class="ico"><svg class="i"><use href="#i-in"/></svg></span><a href="https://www.linkedin.com/in/moodoraman">linkedin.com/in/<wbr>moodoraman</a></li>
+        <li><span class="ico"><svg class="i"><use href="#i-web"/></svg></span><a href="https://moodoraman.github.io/portfolio/">moodoraman.github.io/<wbr>portfolio</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Herramientas</h2>
+      <div class="grupo">
+        <span class="etiqueta">Diseño e imagen</span>
+        <div class="tools">
+          <div class="tool"><b>Ps</b><span>Photoshop</span></div>
+          <div class="tool"><b>Ai</b><span>Illustrator</span></div>
+          <div class="tool"><b>Id</b><span>InDesign</span></div>
+          <div class="tool"><b>Lr</b><span>Lightroom</span></div>
+          <div class="tool"><b>Ff</b><span>Firefly · IA</span></div>
+        </div>
+      </div>
+      <div class="grupo">
+        <span class="etiqueta">Web y e-commerce</span>
+        <div class="tools">
+          <div class="tool"><b>Wp</b><span>WordPress</span></div>
+          <div class="tool"><b>Wc</b><span>WooCommerce</span></div>
+          <div class="tool"><b>El</b><span>Elementor Pro</span></div>
+          <div class="tool"><b>&lt;/&gt;</b><span>HTML5 · CSS3</span></div>
+        </div>
+      </div>
+      <div class="grupo">
+        <span class="etiqueta">Analítica y SEO</span>
+        <div class="tools">
+          <div class="tool"><b>GA</b><span>Analytics</span></div>
+          <div class="tool"><b>SC</b><span>Search Console</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Idiomas</h2>
+      <div class="nivel"><span>Castellano</span><span class="puntos"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+      <div class="nivel"><span>Euskera</span><span class="puntos"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+      <div class="nivel"><span>Inglés</span><span class="puntos"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+    </section>
+  </aside>
+
+  <main class="principal">
+    <section class="perfil">
+      <h2>Perfil profesional</h2>
+      <p>Diseñador gráfico y web especializado en <strong>UI/UX</strong>, con más de 20 años de experiencia creando <strong>identidades de marca</strong> y <strong>sitios web usables, accesibles y responsive</strong>.</p>
+      <p>Desde 2008 llevo proyectos completos en Denocheydia (Bilbao): de la identidad visual y la arquitectura de la información al diseño de interfaz, la maquetación y la publicación en <strong>WordPress y WooCommerce</strong>. Anteriormente dirigí el departamento de diseño de K2 Software.</p>
+      <p>Mi formación en artes gráficas y en diseño centrado en el usuario se nota en el resultado: tipografía, composición e imagen cuidadas con el mismo rigor que la usabilidad y el código.</p>
+    </section>
+
+    <section>
+      <h2>Experiencia profesional</h2>
+
+      <div class="item">
+        <div class="cab">
+          <h3>Diseñador Web UI/UX y Diseñador Gráfico</h3>
+          <span class="fecha">2008 — Actualidad</span>
+        </div>
+        <p class="empresa"><b>Denocheydia</b> · Diseño web y posicionamiento SEO · Bilbao</p>
+        <ul>
+          <li>Diseño y desarrollo de webs corporativas, sistemas de reservas y tiendas online en WordPress y WooCommerce.</li>
+          <li>Diseño de interfaz centrado en el usuario, con criterios de usabilidad, accesibilidad y diseño responsive.</li>
+          <li>Creación y evolución de identidades de marca coherentes en soportes digitales e impresos.</li>
+          <li>Maquetación HTML5/CSS3 y diseño de plantillas WordPress a medida.</li>
+          <li>Tutor de alumnado en prácticas (Formación en Centros de Trabajo).</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="cab">
+          <h3>Responsable del Departamento de Diseño Gráfico</h3>
+          <span class="fecha">2006 — 2012</span>
+        </div>
+        <p class="empresa"><b>K2 Software</b> · Software y soluciones informáticas</p>
+        <ul>
+          <li>Dirección del área de diseño: imagen corporativa e identidad de marca para clientes.</li>
+          <li>Diseño y maquetación de sitios web (HTML/CSS, XHTML, ASPX) y plantillas Joomla.</li>
+          <li>Posicionamiento SEO/SEM, social media, community management y consultoría digital.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="l"></div>
+    <div class="r">
+      <ul>
+        <li><span class="ico"><svg class="i"><use href="#i-tel"/></svg></span>+34 653 73 99 24</li>
+        <li><span class="ico"><svg class="i"><use href="#i-mail"/></svg></span>josemm.cv@gmail.com</li>
+        <li><span class="ico"><svg class="i"><use href="#i-pin"/></svg></span>Bilbao</li>
+      </ul>
+      <span class="num">01</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ======================= PÁGINA 2 ======================= -->
+<div class="page">
+  <header class="cabecera-mini">
+    <span class="nombre">José Miguel<span>.</span></span>
+    <span class="puesto">Diseñador Web UI/UX Senior · Diseñador Gráfico</span>
+  </header>
+
+  <aside class="lateral">
+    <section>
+      <h2>Competencias</h2>
+      <ul class="aros">
+        <li>Diseño de interfaz (UI) y experiencia de usuario (UX)</li>
+        <li>Diseño web responsive</li>
+        <li>Usabilidad y accesibilidad</li>
+        <li>Identidad corporativa y de marca</li>
+        <li>Tiendas online y e-commerce</li>
+        <li>Diseño gráfico para impresión</li>
+        <li>SEO on-page y analítica web</li>
+        <li>Arquitectura de la información</li>
+        <li>Diseño editorial y tipografía</li>
+        <li>Tratamiento de imagen y fotografía</li>
+        <li>Newsletters y marketing digital</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Aptitudes</h2>
+      <ul class="aros">
+        <li>Criterio visual y atención al detalle</li>
+        <li>Visión global del proyecto, de la marca al código</li>
+        <li>Trabajo en equipo y formación de perfiles junior</li>
+        <li>Actualización constante en UI y UX</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Otros datos</h2>
+      <ul class="aros">
+        <li>Carné B y vehículo propio</li>
+        <li>Intereses: cine, música y deporte</li>
+      </ul>
+    </section>
+  </aside>
+
+  <main class="principal">
+    <section>
+      <h2>Experiencia anterior</h2>
+
+      <div class="item">
+        <div class="cab">
+          <h3>Auxiliar de Diseño Gráfico</h3>
+          <span class="fecha">2005</span>
+        </div>
+        <p class="empresa"><b>Bitart</b></p>
+      </div>
+
+      <div class="item">
+        <div class="cab">
+          <h3>Técnico Audiovisual</h3>
+          <span class="fecha">1995 — 2009</span>
+        </div>
+        <p class="empresa"><b>Cines Artea</b> · <b>Radio 90</b> · <b>Radio Euskadi</b></p>
+        <p class="resumen">Operador de cabina cinematográfica y técnico de sonido en radio. Una etapa que aporta oído, sentido del ritmo y cultura audiovisual al trabajo de diseño.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Formación</h2>
+
+      <div class="item">
+        <div class="cab">
+          <h3>Programa Superior en Diseño Centrado en el Usuario, UX y Usabilidad</h3>
+          <span class="fecha">2016 — 2017</span>
+        </div>
+        <p class="empresa"><b>Escuela de Negocios BBTS</b> · Bilbao</p>
+      </div>
+
+      <div class="item">
+        <div class="cab">
+          <h3>Técnico Especialista en Artes Gráficas, Composición</h3>
+          <span class="fecha">1996 — 1999</span>
+        </div>
+        <p class="empresa"><b>IES Emilio Campuzano</b> · Bilbao</p>
+      </div>
+
+      <div class="item">
+        <div class="cab">
+          <h3>Técnico Especialista en Medios Audiovisuales, Imagen y Sonido</h3>
+          <span class="fecha">1993 — 1996</span>
+        </div>
+        <p class="empresa"><b>IES Tartanga</b> · Erandio</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Más sobre mi trabajo</h2>
+      <div class="enlaces">
+        <a class="enlace" href="https://moodoraman.github.io/portfolio/#proyectos">
+          <span class="ico"><svg class="i"><use href="#i-grid"/></svg></span>
+          <strong>Portfolio</strong>
+          <p>Proyectos realizados: webs corporativas, tiendas online y sistemas de reservas, con capturas y detalle de cada trabajo.</p>
+          <span class="url">moodoraman.github.io/portfolio</span>
+        </a>
+        <a class="enlace" href="https://www.linkedin.com/in/moodoraman">
+          <span class="ico"><svg class="i"><use href="#i-in"/></svg></span>
+          <strong>LinkedIn</strong>
+          <p>Trayectoria completa, competencias y más información sobre mi perfil profesional.</p>
+          <span class="url">linkedin.com/in/moodoraman</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="l"></div>
+    <div class="r">
+      <ul>
+        <li><span class="ico"><svg class="i"><use href="#i-tel"/></svg></span>+34 653 73 99 24</li>
+        <li><span class="ico"><svg class="i"><use href="#i-mail"/></svg></span>josemm.cv@gmail.com</li>
+        <li><span class="ico"><svg class="i"><use href="#i-pin"/></svg></span>Bilbao</li>
+      </ul>
+      <span class="num">02</span>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>
