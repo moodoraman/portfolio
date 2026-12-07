@@ -10,5 +10,5 @@ servicios:
 resumen: "Web y tienda para un distribuidor mayorista de flores y plantas naturales, orientada a floristerías y profesionales del sector."
 imagen: ./captura.jpg
 orden: 170
-publicado: true
+publicado: false
 ---

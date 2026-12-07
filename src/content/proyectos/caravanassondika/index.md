@@ -10,5 +10,5 @@ servicios:
 resumen: "Web para un concesionario de caravanas con venta, alquiler, taller y parking. Una navegación que reparte cada servicio sin perder el foco en pedir presupuesto."
 imagen: ./captura.jpg
 orden: 200
-publicado: true
+publicado: false
 ---

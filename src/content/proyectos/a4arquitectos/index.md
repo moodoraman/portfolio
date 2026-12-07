@@ -10,5 +10,5 @@ servicios:
 resumen: "Web corporativa para un estudio de arquitectura. Líneas limpias, mucho aire y galerías a pantalla completa para que las obras hablen por sí solas."
 imagen: ./captura.jpg
 orden: 100
-publicado: true
+publicado: false
 ---
