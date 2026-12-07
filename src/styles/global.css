@@ -1,3 +1,4 @@
+@property --px { syntax: '<percentage>'; inherits: false; initial-value: 20%; }
 /* Diseño basado en el portfolio original de José: tonos oscuros, dorado,
    Playfair Display para titulares y Lato para el texto. */
 :root {
@@ -179,16 +180,66 @@ ul, ol { list-style: none; }
 .timeline p { color: var(--text-muted); font-weight: 300; font-size: 0.95rem; margin-top: 10px; max-width: 65ch; }
 
 /* --- Contacto --- */
-.contact { padding: 120px 0; border-top: 1px solid rgba(255, 255, 255, 0.03); background-color: var(--bg-panel); text-align: center; }
+.contact { position: relative; overflow: hidden; padding: 140px 0 120px; border-top: 1px solid rgba(255, 255, 255, 0.03); background-color: var(--bg-panel); text-align: center; isolation: isolate; }
+.contact-content { position: relative; z-index: 1; }
 .contact h2 { font-family: var(--font-heading); font-size: 4rem; margin-bottom: 30px; letter-spacing: -0.03em; }
 .contact p { color: var(--text-muted); font-size: 1.3rem; margin-bottom: 70px; font-weight: 300; max-width: 800px; margin-left: auto; margin-right: auto; }
-.contact-links { display: flex; justify-content: center; gap: 60px; font-size: 1.2rem; font-weight: 400; flex-wrap: wrap; }
-.contact-links a { position: relative; padding-bottom: 5px; }
-.contact-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 1px; background-color: var(--accent); transform: scaleX(0); transition: var(--transition); transform-origin: right; }
+.contact-links { display: flex; justify-content: center; gap: 60px; font-size: 1.1rem; flex-wrap: wrap; margin-top: 50px; }
 .contact-links a:hover { color: var(--accent); }
-.contact-links a:hover::after { transform: scaleX(1); transform-origin: left; }
 
-footer { padding: 50px 0; border-top: 1px solid rgba(255, 255, 255, 0.03); text-align: center; color: var(--text-muted); font-size: 0.9rem; font-weight: 300; }
+/* Fondo animado: ondas doradas concéntricas y un brillo que respira */
+.ondas { position: absolute; left: 50%; top: 50%; width: 0; height: 0; z-index: -1; }
+.ondas span { position: absolute; left: 50%; top: 50%; width: 1100px; height: 1100px; margin: -550px 0 0 -550px; border-radius: 50%; border: 1px solid rgba(192, 160, 96, 0.35); opacity: 0; transform: scale(0.15); animation: onda 12s cubic-bezier(0.25, 0.6, 0.35, 1) infinite; }
+.ondas span:nth-child(2) { animation-delay: 3s; }
+.ondas span:nth-child(3) { animation-delay: 6s; }
+.ondas span:nth-child(4) { animation-delay: 9s; }
+@keyframes onda { 0% { opacity: 0; transform: scale(0.15); } 15% { opacity: 0.9; } 100% { opacity: 0; transform: scale(1.25); } }
+.brillo { position: absolute; left: 50%; top: 50%; width: 700px; height: 700px; margin: -350px 0 0 -350px; border-radius: 50%; background: radial-gradient(circle, rgba(192, 160, 96, 0.12) 0%, rgba(192, 160, 96, 0) 65%); z-index: -1; animation: respira 9s ease-in-out infinite; }
+@keyframes respira { 0%, 100% { transform: scale(0.9) translate(-4%, 2%); opacity: 0.7; } 50% { transform: scale(1.1) translate(4%, -2%); opacity: 1; } }
+
+/* Tarjetas de contacto con icono en aro */
+.contacto-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 260px)); justify-content: center; gap: 24px; }
+.contacto-item { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 36px 20px 30px; border-radius: 12px; background: rgba(14, 17, 22, 0.55); border: 1px solid rgba(255, 255, 255, 0.05); backdrop-filter: blur(6px); }
+.contacto-item:nth-child(2) { transition-delay: .08s; }
+.contacto-item:nth-child(3) { transition-delay: .16s; }
+.contacto-item:nth-child(4) { transition-delay: .24s; }
+.aro { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; border: 1px solid rgba(192, 160, 96, 0.55); color: var(--accent); position: relative; transition: var(--transition); }
+.aro::after { content: ''; position: absolute; inset: -7px; border-radius: 50%; border: 1px solid rgba(192, 160, 96, 0.18); transition: var(--transition); }
+.aro svg.i { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.contacto-item .aro { margin-bottom: 18px; }
+.contacto-item .etq { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.contacto-item .val { font-size: 1.05rem; color: var(--text-main); word-break: break-word; }
+.contacto-item:hover { border-color: rgba(192, 160, 96, 0.4); transform: translateY(-6px); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9); }
+.contacto-item:hover .aro { background: var(--accent); color: var(--bg-deep); }
+.contacto-item:hover .aro::after { inset: -11px; border-color: rgba(192, 160, 96, 0.4); }
+
+/* --- Pie --- */
+.pie::before { content: ''; position: absolute; top: 0; left: -40%; width: 40%; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); animation: recorre 7s linear infinite; }
+.pie::after { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(600px 220px at var(--px, 20%) 120%, rgba(192, 160, 96, 0.10), transparent 70%); animation: deriva 16s ease-in-out infinite alternate; }
+@keyframes recorre { to { left: 100%; } }
+@keyframes deriva { 0% { --px: 15%; } 100% { --px: 85%; } }
+.pie { position: relative; overflow: hidden; isolation: isolate; padding: 50px 0 40px; border-top: 1px solid rgba(255, 255, 255, 0.04); background: var(--bg-deep); color: var(--text-muted); font-size: 0.9rem; font-weight: 300; }
+.pie-fila { display: flex; align-items: center; justify-content: space-between; gap: 30px; flex-wrap: wrap; padding-bottom: 34px; border-bottom: 1px solid rgba(255, 255, 255, 0.04); }
+.pie-nav { display: flex; gap: 34px; flex-wrap: wrap; }
+.pie-nav a { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.pie-nav a:hover { color: var(--accent); }
+.pie-iconos { display: flex; gap: 14px; }
+.aro-s { width: 44px; height: 44px; }
+.aro-s::after { inset: -5px; opacity: 0; }
+.aro-s svg.i { width: 18px; height: 18px; }
+.aro-s:hover { background: var(--accent); color: var(--bg-deep); }
+.aro-s:hover::after { opacity: 1; }
+.arriba:hover svg { animation: subir .8s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes subir { 0% { transform: translateY(0); } 45% { transform: translateY(-120%); opacity: 0; } 46% { transform: translateY(120%); } 100% { transform: translateY(0); opacity: 1; } }
+.pie-legal { padding-top: 26px; text-align: center; font-size: 0.82rem; }
+@media (max-width: 1100px) { .contacto-grid { grid-template-columns: repeat(2, minmax(0, 300px)); } }
+@media (max-width: 700px) {
+  .contacto-grid { grid-template-columns: 1fr; }
+  .pie-fila { flex-direction: column; text-align: center; }
+  .pie-nav { justify-content: center; gap: 22px; }
+  .ondas span { width: 700px; height: 700px; margin: -350px 0 0 -350px; }
+}
+@media (prefers-reduced-motion: reduce) { .ondas, .brillo, .pie::before { display: none; } .pie::after { animation: none; } .arriba:hover svg { animation: none; } }
 
 /* --- Responsive --- */
 @media (max-width: 1400px) {
