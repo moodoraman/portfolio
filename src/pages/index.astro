@@ -19,6 +19,11 @@ const cv = site.cv ? (site.cv.startsWith('http') ? site.cv : base + site.cv.repl
 // "J.Miguel" -> J<span>.</span>Miguel ; "Diseño Digital & UI/UX" -> el "&" en dorado
 const [logoA, ...logoB] = site.logo.split('.');
 const tituloPartes = site.hero_titulo.split('&');
+const MONOS: Record<string, string> = {
+  'adobe cc': 'Ac', photoshop: 'Ps', illustrator: 'Ai', indesign: 'Id', lightroom: 'Lr', wordpress: 'Wp',
+  woocommerce: 'Wc', 'elementor pro': 'El', elementor: 'El', 'html5 / css3': '</>', responsive: 'RWD', seo: 'SEO',
+};
+const mono = (t: string) => MONOS[t.trim().toLowerCase()] ?? t.replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñ]/g, '').slice(0, 2);
 const sizesCard = '(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 100vw';
 const dominio = (u?: string) => (u ? new URL(u).hostname.replace(/^www\./, '') : '');
 const categorias = Object.entries(
@@ -70,9 +75,9 @@ const categorias = Object.entries(
             {parrafos(site.sobre_texto).map((t) => <p>{t}</p>)}
 
             <div class="tech-stack-title">Stack Principal</div>
-            <div class="tech-stack">
-              {site.stack.map((s) => <span>{s}</span>)}
-            </div>
+            <ul class="tech-stack">
+              {site.stack.map((s) => <li><span class="mono" aria-hidden="true">{mono(s)}</span><span class="nom">{s}</span></li>)}
+            </ul>
 
             <div class="about-info">
               {site.datos.map((d) => <p><span>{d.etiqueta}:</span> {d.valor}</p>)}
